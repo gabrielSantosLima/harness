@@ -24,8 +24,23 @@ const BASE_URL = "https://gabrielSantosLima.github.io/harness/";
 const CHECK = process.argv.includes("--check");
 const REPO_URL = "https://github.com/gabrielSantosLima/harness";
 const linkTargets = new Set();
+const PAGE_ICONS = {
+  home: "home",
+  "getting-started": "rocket",
+  "how-it-works": "layers",
+  configuration: "sliders",
+  "ci-build-deploy": "terminal",
+  skills: "spark",
+  reference: "book",
+  operations: "wrench",
+  contributing: "users",
+};
 
 // --- utilities -------------------------------------------------------------
+
+function iconSvg(name) {
+  return `<svg class="icon"><use href="#i-${name}"/></svg>`;
+}
 
 function escapeHtml(value) {
   return value
@@ -209,7 +224,7 @@ function renderMarkdown(body, sourceRel, prefix) {
         row.replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
       const header = cells(rows[0]);
       const bodyRows = rows.slice(2).map(cells);
-      html.push("<table><thead><tr>");
+      html.push('<div class="table-wrap"><table><thead><tr>');
       for (const cell of header) html.push(`<th>${inline(cell, sourceRel, prefix)}</th>`);
       html.push("</tr></thead><tbody>");
       for (const row of bodyRows) {
@@ -217,7 +232,7 @@ function renderMarkdown(body, sourceRel, prefix) {
         for (const cell of row) html.push(`<td>${inline(cell, sourceRel, prefix)}</td>`);
         html.push("</tr>");
       }
-      html.push("</tbody></table>");
+      html.push("</tbody></table></div>");
       continue;
     }
 
@@ -273,10 +288,12 @@ function loadPages() {
     description: home.data.description ?? "",
     section: "",
     sectionTitle: "",
+    sectionIndex: 0,
+    slug: "home",
     body: home.body,
   });
 
-  for (const section of navigation) {
+  for (const [sectionIndex, section] of navigation.entries()) {
     for (const slug of section.pages) {
       const sourceRel = `${section.slug}/${slug}.md`;
       const path = join(CONTENT, sourceRel);
@@ -290,6 +307,8 @@ function loadPages() {
         description: parsed.data.description ?? "",
         section: section.slug,
         sectionTitle: section.title,
+        sectionIndex: sectionIndex + 1,
+        slug,
         body: parsed.body,
       });
     }
@@ -310,13 +329,15 @@ function sidebarHtml(pages, current, prefix) {
   }
 
   const parts = [];
-  const homeActive = current.sourceRel === "index.md" ? ' class="active"' : "";
-  parts.push(`<a href="${prefix}index.html"${homeActive}>Home</a>`);
+  const homeActive = current.sourceRel === "index.md" ? ' class="nav-link active"' : ' class="nav-link"';
+  parts.push('<p class="nav-label">Overview</p>');
+  parts.push(`<a href="${prefix}index.html"${homeActive}>${iconSvg("home")}<span>Home</span></a>`);
   for (const section of sections) {
     parts.push(`<div class="nav-group"><span class="nav-title">${escapeHtml(section.title)}</span>`);
     for (const page of section.pages) {
-      const active = page.sourceRel === current.sourceRel ? ' class="active"' : "";
-      parts.push(`<a href="${prefix}${page.outRel}"${active}>${escapeHtml(page.title)}</a>`);
+      const active = page.sourceRel === current.sourceRel ? " active" : "";
+      const icon = PAGE_ICONS[page.slug] ?? "file";
+      parts.push(`<a class="nav-link${active}" href="${prefix}${page.outRel}">${iconSvg(icon)}<span>${escapeHtml(page.title)}</span></a>`);
     }
     parts.push("</div>");
   }
@@ -325,29 +346,46 @@ function sidebarHtml(pages, current, prefix) {
 
 function tocHtml(toc) {
   if (!toc.length) return "";
-  return `<nav class="toc"><span class="nav-title">On this page</span>${toc
+  return `<nav class="toc">${toc
     .map(
       (item) =>
-        `<a class="toc-${item.level}" href="#${item.id}">${escapeHtml(item.text)}</a>`,
+        `<a class="depth-${item.level}" href="#${item.id}" data-target="${item.id}">${escapeHtml(item.text)}</a>`,
     )
     .join("")}</nav>`;
+}
+
+function breadcrumbsHtml(page, prefix) {
+  if (!page.section) return '<span class="current">Documentation</span>';
+  return [
+    `<a href="${prefix}index.html">Docs</a>`,
+    '<span class="sep">/</span>',
+    `<span>${escapeHtml(page.sectionTitle)}</span>`,
+    '<span class="sep">/</span>',
+    `<span class="current">${escapeHtml(page.title)}</span>`,
+  ].join("");
+}
+
+function eyebrowHtml(page) {
+  if (!page.section) return "";
+  const icon = PAGE_ICONS[page.slug] ?? "file";
+  const number = String(page.sectionIndex).padStart(2, "0");
+  return `<span class="eyebrow">${iconSvg(icon)} Section ${number} / ${escapeHtml(page.sectionTitle)}</span>`;
 }
 
 function prevNext(pages, current, prefix) {
   const index = pages.findIndex((page) => page.sourceRel === current.sourceRel);
   const previous = pages[index - 1];
   const next = pages[index + 1];
-  const parts = ['<nav class="pager">'];
+  if (!previous && !next) return "";
+  const parts = [`<nav class="pager${!previous || !next ? " single" : ""}">`];
   if (previous) {
     parts.push(
-      `<a class="prev" href="${prefix}${previous.outRel}"><span>Previous</span>${escapeHtml(previous.title)}</a>`,
+      `<a class="pager-link prev" href="${prefix}${previous.outRel}"><small>${iconSvg("arrow")}Previous</small><strong>${escapeHtml(previous.title)}</strong></a>`,
     );
-  } else {
-    parts.push("<span></span>");
   }
   if (next) {
     parts.push(
-      `<a class="next" href="${prefix}${next.outRel}"><span>Next</span>${escapeHtml(next.title)}</a>`,
+      `<a class="pager-link next" href="${prefix}${next.outRel}"><small>Next${iconSvg("arrow")}</small><strong>${escapeHtml(next.title)}</strong></a>`,
     );
   }
   parts.push("</nav>");
@@ -362,6 +400,8 @@ function layout(page, site) {
     description: page.description || "Universal, stack-agnostic project setup harness.",
     root: site.prefix,
     sidebar: site.sidebar,
+    breadcrumbs: site.breadcrumbs,
+    eyebrow: site.eyebrow,
     content: site.html,
     toc: site.toc,
     pager: site.pager,
@@ -393,11 +433,17 @@ function main() {
   for (const page of pages) {
     const prefix = "../".repeat(currentPageDepth(page.outRel));
     const rendered = renderMarkdown(page.body, page.sourceRel, prefix);
+    const lede = page.section && page.description
+      ? `<p class="lede">${escapeHtml(page.description)}</p>`
+      : "";
+    const html = lede ? rendered.html.replace(/<\/h1>/, (match) => `${match}${lede}`) : rendered.html;
     const site = {
       prefix,
       version: siteVersion,
       sidebar: sidebarHtml(pages, page, prefix),
-      html: rendered.html,
+      breadcrumbs: breadcrumbsHtml(page, prefix),
+      eyebrow: eyebrowHtml(page),
+      html,
       toc: tocHtml(rendered.toc),
       pager: prevNext(pages, page, prefix),
     };
@@ -435,6 +481,8 @@ function main() {
     prefix: "",
     version: siteVersion,
     sidebar: sidebarHtml(pages, notFound, ""),
+    breadcrumbs: '<span class="current">Page not found</span>',
+    eyebrow: "",
     html: '<h1 id="not-found">Page not found</h1><p>The page you are looking for does not exist. <a href="index.html">Go to the documentation home</a>.</p>',
     toc: "",
     pager: "",
