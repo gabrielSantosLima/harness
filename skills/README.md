@@ -11,7 +11,7 @@ repository, the source of truth is `skills/`.
 | --- | --- | --- |
 | `commit-and-push` | Review, stage, commit and push with Conventional Commits. | Yes |
 | `release-summary` | Write a short user-facing summary of the latest release. | Yes |
-| `release-cut` | Trigger, watch and verify a release. | Yes |
+| `release` | Release through the existing pipeline, or propose the harness pipeline. | Yes |
 | `github-pages` | Publish a static site or generated docs to GitHub Pages. | Optional |
 | `readme` | Create, standardize or translate a README. | Optional |
 | `logo` | Design a logo system, starting with a five-version HTML preview outside the project. | Optional |

@@ -181,6 +181,21 @@ test("data: CI, Pages on push, data rules", () => {
   assert(read(target, "AGENTS.md").includes("## Data rules"));
 });
 
+// --- skills ----------------------------------------------------------------
+
+test("skills: release replaces release-cut", () => {
+  assert(existsSync(join(ROOT, "skills", "release", "SKILL.md")), "release skill missing");
+  assert(
+    !existsSync(join(ROOT, "skills", "release-cut")),
+    "release-cut must be removed",
+  );
+  const catalog = readFileSync(join(ROOT, "skills", "README.md"), "utf8");
+  assert(catalog.includes("| `release` |"), "release is not in the catalog");
+  const schema = readFileSync(join(ROOT, "setup", "harness.schema.json"), "utf8");
+  assert(schema.includes('"release"'), "release is not in the schema");
+  assert(!schema.includes("release-cut"), "release-cut is still in the schema");
+});
+
 // --- merge -----------------------------------------------------------------
 
 test("adopt: merge preserves existing sections", () => {

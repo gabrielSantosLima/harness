@@ -30,7 +30,7 @@
     "attachArtifacts": true
   },
   "deploy": { "target": "none" },
-  "skills": ["commit-and-push", "release-cut"],
+  "skills": ["commit-and-push", "release"],
   "hygiene": {
     "pullRequestTemplate": false,
     "codeowners": false

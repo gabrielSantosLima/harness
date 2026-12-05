@@ -52,7 +52,7 @@ No command, dependency or tool is inferred from the type.
 | Skills delivery | Ask per project: git submodule at `.agents/` (default), copy, or none; sparse checkout limited to `skills/` | Submodules are not always available or wanted. |
 | Skill access | `AGENTS.md` instructs the agent to read `.agents/skills/<id>/SKILL.md` | Works for any agent that can read files, including Claude Code. |
 | OpenCode | Generate `.opencode/opencode.json` with the active skills root | Makes skills explicit in submodule and copy delivery, not only through compatibility discovery. |
-| Default skills | `commit-and-push`, `release-summary`, `release-cut`, `add-skill` | Covers the recurring workflows. |
+| Default skills | `commit-and-push`, `release-summary`, `release`, `add-skill` | Covers the recurring workflows, including releases through any existing pipeline. |
 | Commit autonomy | Commit and push when asked | Explicit, never automatic. |
 | Setup state | `.harness.json` committed | Reproducible updates and drift audits. |
 | Existing `AGENTS.md` | Merge missing sections, never overwrite content | Safe adoption of existing repos. |

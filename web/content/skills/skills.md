@@ -15,7 +15,7 @@ in the harness repository and are exposed to projects through `.agents/`.
 | `project-setup` | Configure a repository | Harness only |
 | `commit-and-push` | Commit and push safely | Yes |
 | `release-summary` | Write a user-facing release summary | Yes |
-| `release-cut` | Trigger and verify a release | Yes |
+| `release` | Release through the existing pipeline or propose the harness pipeline | Yes |
 | `github-pages` | Publish a static site or docs to Pages | Optional |
 | `readme` | Create, standardize or translate a README | Optional |
 | `logo` | Design a logo, starting with a five-version preview outside the project | Optional |
@@ -129,20 +129,22 @@ Asks the language every time (Portuguese, English or Spanish), reads commits sin
 the latest tag, groups them into 4–7 user-facing bullets and drops internal work.
 Never invents features.
 
-### release-cut
+### release
 
 **Run remotely**
 
 ```text
 Use the harness at https://github.com/gabrielSantosLima/harness to run the skill
-"release-cut" in this repository, without configuring the project.
+"release" in this repository, without configuring the project.
 
-Task: cut a new release and verify the tag, notes and assets.
+Task: release the current version through the project's pipeline and verify it.
 ```
 
-Asks for the bump, preid or explicit version and a summary. Dispatches the release
-workflow, watches it, then verifies tag, notes, prerelease flag and assets. On
-failure, reports and stops; never rewrites a tag.
+Inspects the repository first. If a release pipeline exists, it explains how it
+works, asks only for its real inputs and helps trigger it. If none exists, it
+proposes the harness pipeline: a manual release workflow, version tooling,
+Conventional Commit notes and optional CI gates and artifacts. It never replaces
+an existing pipeline without approval, rewrites a tag or invents a release.
 
 ### github-pages
 

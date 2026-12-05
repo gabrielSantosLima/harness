@@ -54,7 +54,7 @@ Rules:
 | --- | --- |
 | `commit-and-push` | Commit and push the current changes |
 | `release-summary` | Write a user-facing release summary |
-| `release-cut` | Cut and verify a release |
+| `release` | Ship a release through the existing pipeline or propose the harness setup |
 | `github-pages` | Publish a static site or docs to GitHub Pages |
 | `readme` | Create, standardize or translate a README |
 | `logo` | Design a logo, starting with a five-version preview outside the project |

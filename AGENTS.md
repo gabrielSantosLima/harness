@@ -108,7 +108,7 @@ Before a task that matches a skill, read its `SKILL.md` and follow it:
 
 - `commit-and-push` - review, stage explicit files, write a Conventional Commit, commit and push.
 - `release-summary` - write a short user-facing summary of the latest release.
-- `release-cut` - trigger the release workflow, watch it and verify the result.
+- `release` - ship a release through the existing pipeline or the harness setup.
 - `github-pages` - publish a static site or generated documentation to GitHub Pages.
 - `readme` - create, standardize or translate a README.
 - `logo` - design a logo system with a five-version HTML preview outside the project.

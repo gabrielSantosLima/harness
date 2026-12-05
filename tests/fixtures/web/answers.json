@@ -34,7 +34,7 @@
     "trigger": "on-release",
     "artifact": "dist"
   },
-  "skills": ["commit-and-push", "release-summary", "release-cut", "add-skill"],
+  "skills": ["commit-and-push", "release-summary", "release", "add-skill"],
   "hygiene": {
     "pullRequestTemplate": true,
     "codeowners": true,
