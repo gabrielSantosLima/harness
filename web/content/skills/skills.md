@@ -36,7 +36,8 @@ a second copy.
 
 The library reaches `.agents/` as a pinned submodule or as a copy, chosen in the
 interview. Both modes produce the same paths, so the agent instructions do not
-change.
+change. The renderer also writes `.opencode/opencode.json` with the active
+skills root, so OpenCode loads the library explicitly in either mode.
 
 `.agents/` is read-only. Changes belong in the harness repository; projects write
 proposals to `docs/skill-proposals/<id>.md`.

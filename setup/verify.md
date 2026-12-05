@@ -30,6 +30,7 @@ agent confirms the judgment items.
 - [ ] The version file contains the declared field.
 - [ ] `.agents` delivers every selected skill: a submodule pinned to a harness
       commit, or a copy marked by `.agents/README.md`.
+- [ ] `.opencode/opencode.json` declares the active skills root.
 - [ ] `CLAUDE.md` and `GEMINI.md` exist and reference `AGENTS.md`.
 - [ ] No stack, framework or architecture section leaked into `AGENTS.md`.
 - [ ] `AGENTS.md` command list matches the recorded check and build commands.

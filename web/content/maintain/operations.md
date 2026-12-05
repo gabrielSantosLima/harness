@@ -22,7 +22,8 @@ commit, fetch, checkout it inside `.agents`, then `git add .agents`.
 
 Copy mode: `.agents/skills/` is a snapshot of the harness library and
 `.agents/README.md` marks it as a copy. There is no submodule to initialize.
-Refresh it with the renderer:
+`.opencode/opencode.json` points OpenCode at that snapshot. Refresh both with the
+renderer:
 
 ```bash
 node scripts/render.mjs --answers .harness.json --target . --merge --skills-mode copy

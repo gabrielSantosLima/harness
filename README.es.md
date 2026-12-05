@@ -138,9 +138,12 @@ funciona para cualquier agente que pueda leer archivos.
 
 Los proyectos generados referencian la biblioteca mediante el submodule `.agents/`
 con sparse checkout limitado a `skills/`, o reciben una copia cuando no se quiere
-el submodule. En este repositorio, usa OpenCode con el `.opencode/opencode.json`
-incluido, o lee los archivos de skill directamente. Añade una skill con
-[`skills/add-skill/SKILL.md`](skills/add-skill/SKILL.md).
+el submodule. En ambos modos el renderizador crea o fusiona
+`.opencode/opencode.json` con la raíz activa de las skills, para que OpenCode
+cargue la biblioteca sin depender solo del descubrimiento por compatibilidad. En
+este repositorio, usa OpenCode con el
+`.opencode/opencode.json` incluido, o lee los archivos de skill directamente.
+Añade una skill con [`skills/add-skill/SKILL.md`](skills/add-skill/SKILL.md).
 
 ## Requisitos
 

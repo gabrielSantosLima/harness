@@ -27,8 +27,9 @@ What the pilots assert:
 - `CLAUDE.md` and `GEMINI.md` exist and import `AGENTS.md`;
 - copy delivery writes `.agents/skills/<id>/SKILL.md` and `.agents/README.md`
   without `.gitmodules`;
+- `.opencode/opencode.json` points at the skills root in both delivery modes;
 - `.harness.json` records the pinned harness commit and the delivery mode;
-- `verify-setup` passes with 14/14 checks;
+- `verify-setup` passes with 15/15 checks;
 - the pilot creates no commit, push or tag;
 - an existing `AGENTS.md` keeps its introduction and custom sections, and gains
   only the missing harness sections;

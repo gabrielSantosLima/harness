@@ -54,18 +54,18 @@ dependency.
 
 ## Generated vs owned
 
-**Generated:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `docs/RELEASE_TEMPLATE.md`,
-`scripts/release-notes.mjs`, version scripts, workflows, PR template,
-`CODEOWNERS`, `.harness.json`.
+**Generated:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.opencode/opencode.json`,
+`docs/RELEASE_TEMPLATE.md`, `scripts/release-notes.mjs`, version scripts,
+workflows, PR template, `CODEOWNERS`, `.harness.json`.
 
 **Owned by the project:** application code, `README.md`, existing workflows,
 existing release scripts, custom `AGENTS.md` sections, `.agents/` (read-only).
 
 ## Verification
 
-Fourteen checks cover the state file, `AGENTS.md`, the agent bridges, the release
-template and engine, version tooling, workflows, commands, skills, `.gitignore`
-and hygiene.
+Fifteen checks cover the state file, `AGENTS.md`, the agent bridges, the OpenCode
+config, the release template and engine, version tooling, workflows, commands,
+skills, `.gitignore` and hygiene.
 
 It does not prove that checks pass, that workflows are valid YAML or that the
 project builds. Those are CI and agent responsibilities.

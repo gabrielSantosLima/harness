@@ -436,6 +436,21 @@ function buildOutputs(context) {
       path: "GEMINI.md",
       content: bridge("Gemini CLI", context),
     },
+    ...(context.skillsAvailable
+      ? [
+          {
+            path: ".opencode/opencode.json",
+            content: `${JSON.stringify(
+              {
+                $schema: "https://opencode.ai/config.json",
+                skills: [`./${context.skillsRoot}`],
+              },
+              null,
+              2,
+            )}\n`,
+          },
+        ]
+      : []),
     { path: "docs/RELEASE_TEMPLATE.md", content: releaseTemplate },
     {
       path: "scripts/release-notes.mjs",
@@ -507,6 +522,42 @@ function writeFile(target, relative, content, actions, options) {
   if (exists && relative === ".harness.json") {
     if (!options.dryRun) writeFileSync(path, content);
     actions.push({ path: relative, action: "overwrite" });
+    return;
+  }
+  if (exists && relative === ".opencode/opencode.json") {
+    const generated = JSON.parse(content);
+    let current;
+    try {
+      current = JSON.parse(read(path));
+    } catch {
+      actions.push({
+        path: relative,
+        action: "skipped (JSONC or invalid JSON; add the skills root manually)",
+      });
+      return;
+    }
+    const skills = Array.isArray(current.skills) ? current.skills : [];
+    let changed = false;
+    if (!current.$schema) {
+      current.$schema = generated.$schema;
+      changed = true;
+    }
+    for (const entry of generated.skills ?? []) {
+      if (!skills.includes(entry)) {
+        skills.push(entry);
+        changed = true;
+      }
+    }
+    if (!Array.isArray(current.skills)) {
+      current.skills = skills;
+      changed = true;
+    }
+    if (!changed) {
+      actions.push({ path: relative, action: "unchanged" });
+      return;
+    }
+    if (!options.dryRun) writeFileSync(path, `${JSON.stringify(current, null, 2)}\n`);
+    actions.push({ path: relative, action: "merged" });
     return;
   }
   if (exists && relative === "AGENTS.md" && options.merge) {

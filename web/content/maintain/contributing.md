@@ -81,7 +81,7 @@ node tests/pilot.mjs --keep
 The pilots create real temporary git repositories and exercise new, copy, adopt
 and update flows, including the `.agents` submodule and sparse checkout. The real
 adoption pilot used `gabrielSantosLima/mimose@949fa11` in a temporary clone and
-passed 14/14 checks.
+passed 15/15 checks.
 
 ## Documentation
 

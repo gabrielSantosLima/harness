@@ -87,6 +87,7 @@ Generated files:
 AGENTS.md
 CLAUDE.md                      imports AGENTS.md
 GEMINI.md                      imports AGENTS.md
+.opencode/opencode.json        OpenCode skills root
 .harness.json
 .agents/                       submodule or copy, skills only
 docs/RELEASE_TEMPLATE.md
@@ -101,7 +102,7 @@ scripts/next-version.mjs
 .gitignore
 ```
 
-The result ends with `14/14 checks passed`.
+The result ends with `15/15 checks passed`.
 
 ## After setup
 

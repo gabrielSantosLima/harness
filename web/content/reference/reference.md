@@ -28,9 +28,10 @@ Actions: `create`, `overwrite`, `skipped (exists)`, `merged`, `appended`,
 `unchanged`.
 
 `.harness.json` is always rewritten. `AGENTS.md` is only merged with `--merge`.
-Existing workflows are skipped unless `--force`. `.gitignore` receives only
-missing entries. Exit code `0` on success, `1` on invalid input or a failed
-write.
+An existing `.opencode/opencode.json` is merged as JSON to add the skills root;
+JSONC configs are skipped. Existing workflows are skipped unless `--force`.
+`.gitignore` receives only missing entries. Exit code `0` on success, `1` on
+invalid input or a failed write.
 
 ## verify-setup.mjs
 
@@ -51,9 +52,10 @@ Exit code `0` when every check passes, `1` otherwise.
 9. Workflow commands match `.harness.json`.
 10. `AGENTS.md` lists the selected skills.
 11. `.agents` exposes the selected skills (note if uninitialized).
-12. `CLAUDE.md` and `GEMINI.md` exist and reference `AGENTS.md`.
-13. `.gitignore` covers the declared patterns.
-14. Hygiene files match the configuration.
+12. `.opencode/opencode.json` declares the active skills root.
+13. `CLAUDE.md` and `GEMINI.md` exist and reference `AGENTS.md`.
+14. `.gitignore` covers the declared patterns.
+15. Hygiene files match the configuration.
 
 It does not prove that checks pass, that workflows are valid YAML or that the
 project builds.
@@ -65,7 +67,7 @@ project builds.
 | Codex CLI | `AGENTS.md` (native) | `.agents/skills/` |
 | Claude Code | `CLAUDE.md` (bridge that imports `AGENTS.md`) | follows the `.agents/skills/` pointer in `AGENTS.md`; native path is `.claude/skills/` |
 | Cline | `AGENTS.md` (native) | `.cline/skills/`, `.clinerules/skills/`, `.claude/skills/`; pointer works too |
-| OpenCode | `AGENTS.md` (native) | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` |
+| OpenCode | `AGENTS.md` (native) | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/`; the generated `.opencode/opencode.json` points at the active root |
 | Gemini CLI | `GEMINI.md` (bridge that imports `AGENTS.md`) | `.gemini/skills/`, `.agents/skills/` |
 | Claude Desktop | account-level, no repository file | upload the skill folder from Settings |
 

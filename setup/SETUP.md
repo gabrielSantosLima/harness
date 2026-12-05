@@ -38,6 +38,7 @@ Then inspect, when present:
 - `AGENTS.md`
 - `CLAUDE.md`
 - `GEMINI.md`
+- `.opencode/opencode.json` (merged when it already exists as JSON)
 - `.harness.json`
 - `.agents`
 - `docs/RELEASE_TEMPLATE.md`

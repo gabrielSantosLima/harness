@@ -177,6 +177,25 @@ check("skills are exposed at the declared path", () => {
   return `${mode} at ${skillsPath}`;
 });
 
+check("OpenCode configuration exposes the skills root", () => {
+  const source = config.skillsSource ?? { mode: "submodule", path: ".agents" };
+  const mode = source.mode ?? "submodule";
+  if (mode === "none") {
+    return existsSync(join(target, ".opencode/opencode.json"))
+      ? "present although skills are disabled"
+      : "disabled";
+  }
+  const parsed = JSON.parse(read(".opencode/opencode.json"));
+  if (parsed.$schema !== "https://opencode.ai/config.json") {
+    throw new Error("$schema must point to the OpenCode config schema");
+  }
+  const expected = `./${source.path ?? ".agents"}/skills`;
+  if (!Array.isArray(parsed.skills) || !parsed.skills.includes(expected)) {
+    throw new Error(`skills must include ${expected}`);
+  }
+  return expected;
+});
+
 check("agent files follow coding tool conventions", () => {
   const bridges = ["CLAUDE.md", "GEMINI.md"];
   const missing = bridges.filter((file) => !existsSync(join(target, file)));

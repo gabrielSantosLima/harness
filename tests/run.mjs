@@ -104,6 +104,11 @@ for (const name of fixtures) {
     expectFile(target, "docs/RELEASE_TEMPLATE.md");
     expectFile(target, "scripts/release-notes.mjs");
     expectFile(target, ".github/workflows/release.yml");
+    expectFile(target, ".opencode/opencode.json");
+    assert(
+      read(target, ".opencode/opencode.json").includes('"./.agents/skills"'),
+      `${name}: OpenCode skills source missing`,
+    );
     assert(
       read(target, "AGENTS.md").includes("Analyze images in a subagent"),
       `${name}: image analysis rule missing`,
@@ -219,6 +224,26 @@ test("adopt: heading aliases avoid semantic duplicates", () => {
   assert(agents.includes("Project release rule."), "existing content lost");
 });
 
+test("opencode: existing config keeps settings and gains the skills root", () => {
+  const target = fresh("opencode-merge");
+  mkdirSync(join(target, ".opencode"), { recursive: true });
+  writeFileSync(
+    join(target, ".opencode", "opencode.json"),
+    `${JSON.stringify({ model: "provider/model", skills: ["./custom"] }, null, 2)}\n`,
+  );
+  render(fixture("library"), target, ["--skills-mode", "copy"]);
+  const config = JSON.parse(read(target, ".opencode/opencode.json"));
+  assert(config.model === "provider/model", "existing settings must be preserved");
+  assert(config.skills.includes("./custom"), "existing skills source must be preserved");
+  assert(config.skills.includes("./.agents/skills"), "generated skills root must be added");
+  assert(
+    config.$schema === "https://opencode.ai/config.json",
+    "the OpenCode schema must be added",
+  );
+  const result = verify(target);
+  assert(result.status === 0, result.stdout || result.stderr);
+});
+
 // --- version sources -------------------------------------------------------
 
 test("version file: render, verify and bump", () => {
@@ -325,7 +350,12 @@ test("skills copy: renders and verifies without a submodule", () => {
   render(fixture("library"), target, ["--skills-mode", "copy"]);
   expectFile(target, ".agents/skills/commit-and-push/SKILL.md");
   expectFile(target, ".agents/README.md");
+  expectFile(target, ".opencode/opencode.json");
   expectFile(target, ".gitmodules", false);
+  assert(
+    read(target, ".opencode/opencode.json").includes('"./.agents/skills"'),
+    "copy mode must point OpenCode at the copied skills",
+  );
   const state = JSON.parse(read(target, ".harness.json"));
   assert(state.skillsSource.mode === "copy", "mode not recorded");
   assert(read(target, "AGENTS.md").includes("snapshot copied by the"), "copy text missing");
@@ -341,6 +371,7 @@ test("skills none: omits the section and records the mode", () => {
   writeFileSync(answersPath, JSON.stringify(answers));
   render(answersPath, target, ["--skills-mode", "none"]);
   assert(!read(target, "AGENTS.md").includes("## Skills"), "skills section should be omitted");
+  expectFile(target, ".opencode/opencode.json", false);
   const state = JSON.parse(read(target, ".harness.json"));
   assert(state.skillsSource.mode === "none", "mode not recorded");
   const result = verify(target);

@@ -46,7 +46,8 @@ Step 3. Follow setup/SETUP.md exactly.
 
   - Choose the mode: new, adopt, update or audit.
   - Detect first: git remote, branch, tags, recent commits, AGENTS.md,
-    CLAUDE.md, GEMINI.md, .harness.json, .agents, docs/RELEASE_TEMPLATE.md,
+    CLAUDE.md, GEMINI.md, .opencode/opencode.json, .harness.json, .agents,
+    docs/RELEASE_TEMPLATE.md,
     scripts/release-notes.*, .github/workflows/*, index.html.
   - Never infer a stack, framework, architecture, dependency or package manager.
   - Interview using setup/questions.md: start with what the project is about,

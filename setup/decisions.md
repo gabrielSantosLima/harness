@@ -51,6 +51,7 @@ No command, dependency or tool is inferred from the type.
 | Skills layout | `.agents/skills/<id>/SKILL.md` | Matches the Agent Skills open standard and is discovered by Codex, Cline, Gemini CLI, OpenCode, Cursor and Copilot. |
 | Skills delivery | Ask per project: git submodule at `.agents/` (default), copy, or none; sparse checkout limited to `skills/` | Submodules are not always available or wanted. |
 | Skill access | `AGENTS.md` instructs the agent to read `.agents/skills/<id>/SKILL.md` | Works for any agent that can read files, including Claude Code. |
+| OpenCode | Generate `.opencode/opencode.json` with the active skills root | Makes skills explicit in submodule and copy delivery, not only through compatibility discovery. |
 | Default skills | `commit-and-push`, `release-summary`, `release-cut`, `add-skill` | Covers the recurring workflows. |
 | Commit autonomy | Commit and push when asked | Explicit, never automatic. |
 | Setup state | `.harness.json` committed | Reproducible updates and drift audits. |
@@ -106,3 +107,6 @@ These apply to every generated project and are never asked:
   `AGENTS.md`, so no `.gemini/settings.json` is required.
 - The remaining agents read `AGENTS.md` natively: Codex, Cline, OpenCode,
   Cursor and GitHub Copilot.
+- OpenCode also gets `.opencode/opencode.json` with the active skills root, so
+  copy delivery does not depend on compatibility discovery alone. An existing
+  JSON config is merged; JSONC is reported for manual reconciliation.

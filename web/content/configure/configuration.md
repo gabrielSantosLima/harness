@@ -123,6 +123,7 @@ guidance.
 | `AGENTS.md` | Codex, Cline, OpenCode, Cursor, Copilot | The full project contract |
 | `CLAUDE.md` | Claude Code | Imports `AGENTS.md` |
 | `GEMINI.md` | Gemini CLI | Imports `AGENTS.md` |
+| `.opencode/opencode.json` | OpenCode | Declares the active skills root |
 | `.agents/skills/<id>/SKILL.md` | Codex, Cline, Gemini CLI, OpenCode, Cursor, Copilot | Skill library |
 
 Claude Code and Gemini CLI prefer their own file names, so the renderer writes
@@ -139,6 +140,13 @@ library reaches `.agents/skills/`:
 | `submodule` (default) | Pinned submodule at `.agents`, sparse checkout limited to `skills/` | Git submodule support |
 | `copy` | Snapshot in `.agents/skills/` plus `.agents/README.md` | None |
 | `none` | No skills; the Skills section is omitted | Empty skills list |
+
+In submodule and copy modes the renderer also writes
+`.opencode/opencode.json` with the active skills root, so OpenCode loads the
+library directly instead of depending only on compatibility discovery. An
+existing JSON config is merged, never overwritten; settings are preserved and
+only the skills root and `$schema` are added when missing. JSONC configs are
+skipped and must be updated manually.
 
 Copy mode is refreshed by re-running the renderer with `--skills-mode copy`.
 Submodule mode is refreshed with `git submodule update --remote .agents` followed

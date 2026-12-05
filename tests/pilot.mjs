@@ -140,6 +140,10 @@ test("new repository: render, submodule, sparse checkout, verify", () => {
   ]);
 
   assert(existsSync(join(repo, ".agents/skills/commit-and-push/SKILL.md")), "skill missing");
+  assert(
+    readFileSync(join(repo, ".opencode/opencode.json"), "utf8").includes("./.agents/skills"),
+    "OpenCode config does not point at the skills root",
+  );
   assert(!existsSync(join(repo, ".agents/templates")), "sparse checkout should hide templates");
   assert(existsSync(join(repo, ".gitmodules")), ".gitmodules missing");
   for (const bridge of ["CLAUDE.md", "GEMINI.md"]) {
@@ -171,6 +175,10 @@ test("copy delivery: skills are copied and no submodule is added", () => {
 
   assert(existsSync(join(repo, ".agents/skills/commit-and-push/SKILL.md")), "skill missing");
   assert(existsSync(join(repo, ".agents/README.md")), "copy marker missing");
+  assert(
+    readFileSync(join(repo, ".opencode/opencode.json"), "utf8").includes("./.agents/skills"),
+    "OpenCode config does not point at the copied skills",
+  );
   assert(!existsSync(join(repo, ".gitmodules")), "copy mode must not add a submodule");
 
   const result = verify(repo);

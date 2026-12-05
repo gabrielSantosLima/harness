@@ -69,7 +69,7 @@ Rules for the interview:
 ### Skills delivery
 
 `AGENTS.md` is always generated; the choice only affects how the skill library
-reaches `.agents/skills/`.
+reaches `.agents/skills/` and the generated `.opencode/opencode.json`.
 
 | Option | What the renderer does | Choose when |
 | --- | --- | --- |
@@ -85,7 +85,8 @@ skills list.
 - `git remote get-url origin` — owner and repository.
 - `git tag --sort=-v:refname | head -n1` — current version and tag style.
 - `git log --no-merges --pretty=format:%s -n 30` — existing commit style.
-- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` — existing agent rules and bridges.
+- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.opencode/opencode.json` — existing
+  agent rules, bridges and OpenCode configuration.
 - `docs/RELEASE_TEMPLATE.md`, `scripts/release-notes.*` — existing release notes.
 - `.github/workflows/*` — existing CI, build and deploy coverage.
 - `.agents` — existing harness skills, delivery mode and pinned commit.

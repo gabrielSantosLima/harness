@@ -135,7 +135,9 @@ files.
 
 Generated projects reference the library through the `.agents/` submodule with a
 sparse checkout limited to `skills/`, or receive a copy when the submodule is
-not wanted. In this repository, run OpenCode with the included
+not wanted. In both modes the renderer writes or merges `.opencode/opencode.json`
+with the active skills root, so OpenCode loads the library without relying only
+on compatibility discovery. In this repository, run OpenCode with the included
 `.opencode/opencode.json`, or read the skill files directly. Add a skill with
 [`skills/add-skill/SKILL.md`](skills/add-skill/SKILL.md).
 
