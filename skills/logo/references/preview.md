@@ -4,8 +4,15 @@
 single file with inline CSS and inline SVG. No fonts, scripts, images, CDNs or
 network requests.
 
+It lives in a temporary directory outside the project, for example
+`<os-temp>/logo-preview-<project-slug>/logo-preview.html`. Never write it into
+the repository or `.agents/`.
+
 ## Rules
 
+- Generate it before asking which version the user wants.
+- Refine it with subagents before presenting it; the main session does not
+  analyze the rendered logos as images.
 - Exactly five cards, labeled `V1` to `V5`.
 - Each card has one inline SVG sketch inside a square `viewBox`; the sketch shows
   the idea, not the final asset.
@@ -141,8 +148,16 @@ Replace the names, copy, colors and SVG paths. Keep the structure.
 </html>
 ```
 
+## Refinement before presenting
+
+Capture the cards as images in the same temporary folder (200 px and 16–32 px)
+and hand them to a subagent. Ask for distinctiveness, balance, geometry, contrast,
+cliché and small-size feedback, plus concrete refinements. Apply the changes,
+re-render, and run a second subagent review. Present only the refined preview.
+
 ## After the choice
 
-Once the user picks a version, build the real SVG files from `SKILL.md` step 4
-and `references/svg-checklist.md`. Offer to refresh the preview with the final
-assets, and never overwrite the user's approved files without permission.
+Once the user picks a version, build the real SVG files from `SKILL.md` step 6
+and `references/svg-checklist.md`. The working preview stays in the temporary
+folder; offer to refresh it with the final assets or to keep a copy in the
+repository, and never overwrite the user's approved files without permission.

@@ -104,6 +104,10 @@ for (const name of fixtures) {
     expectFile(target, "docs/RELEASE_TEMPLATE.md");
     expectFile(target, "scripts/release-notes.mjs");
     expectFile(target, ".github/workflows/release.yml");
+    assert(
+      read(target, "AGENTS.md").includes("Analyze images in a subagent"),
+      `${name}: image analysis rule missing`,
+    );
   });
 }
 

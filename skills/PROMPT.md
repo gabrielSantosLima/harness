@@ -57,7 +57,7 @@ Rules:
 | `release-cut` | Cut and verify a release |
 | `github-pages` | Publish a static site or docs to GitHub Pages |
 | `readme` | Create, standardize or translate a README |
-| `logo` | Design a logo with five versions before SVG |
+| `logo` | Design a logo, starting with a five-version preview outside the project |
 | `add-skill` | Create a skill or a proposal for one |
 
 `project-setup` is the exception: it configures the project by design, so use
@@ -66,7 +66,8 @@ Rules:
 ## Notes
 
 - The clone is read-only input. The only writes happen in the current
-  repository, as the skill instructs.
+  repository and, when a skill needs scratch files, in a temporary directory
+  outside it, as the skill instructs.
 - Keeping the clone until the end lets the agent read references and rerun
   scripts without fetching again.
 - For repeated use, use the project setup so the skill is available at

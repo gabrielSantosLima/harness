@@ -18,7 +18,7 @@ in the harness repository and are exposed to projects through `.agents/`.
 | `release-cut` | Trigger and verify a release | Yes |
 | `github-pages` | Publish a static site or docs to Pages | Optional |
 | `readme` | Create, standardize or translate a README | Optional |
-| `logo` | Design a logo with an HTML preview of five versions | Optional |
+| `logo` | Design a logo, starting with a five-version preview outside the project | Optional |
 | `add-skill` | Create a new skill or proposal | Yes |
 
 ## How projects consume skills
@@ -182,14 +182,16 @@ and the language selector. Preserves existing content and never invents features
 Use the harness at https://github.com/gabrielSantosLima/harness to run the skill
 "logo" in this repository, without configuring the project.
 
-Task: design a logo for this project and show me five versions before creating
-any SVG.
+Task: design a logo for this project, starting with a five-version preview
+outside the repository, before creating any SVG.
 ```
 
-Interactive logo design. It asks about purpose, audience, tone and constraints;
-offers 6–8 concept directions when there is no initial idea; then builds a
-self-contained `logo-preview.html` with five distinct versions, light and dark
-surfaces, a 16–200 px size strip and a comparison table. It waits for approval
+Interactive logo design. It gathers purpose, audience, tone and constraints, and
+builds the first deliverable immediately: a self-contained `logo-preview.html`
+with five distinct versions, light and dark surfaces, a 16–200 px size strip and
+a comparison table. The preview is written to a temporary directory outside the
+project, and subagents review the rendered logos before the user sees them, so
+image analysis never consumes the main session's budget. It waits for approval
 before writing any final SVG. After approval it builds the mark, dark, monochrome,
 favicon and optional wordmark variants and validates them at 16–200 px.
 
