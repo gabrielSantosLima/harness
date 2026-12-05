@@ -37,7 +37,6 @@
   --sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --display: "Space Grotesk", "IBM Plex Sans", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  --grid: rgba(120, 108, 86, .11);
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
 }
 
@@ -73,7 +72,6 @@
     --logo-b: #a9bbf5;
     --logo-c: #dce3ff;
     --logo-d: #fbbf24;
-    --grid: rgba(124, 147, 232, .08);
   }
 }
 
@@ -108,7 +106,6 @@ html[data-theme="dark"] {
   --logo-b: #a9bbf5;
   --logo-c: #dce3ff;
   --logo-d: #fbbf24;
-  --grid: rgba(124, 147, 232, .08);
 }
 
 html[data-theme="light"] {
@@ -142,7 +139,6 @@ html[data-theme="light"] {
   --logo-b: #5570e8;
   --logo-c: #2a4bd7;
   --logo-d: #f5a524;
-  --grid: rgba(120, 108, 86, .11);
 }
 
 * { box-sizing: border-box; }
@@ -164,11 +160,9 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%);
+  background:
+    radial-gradient(900px 460px at 12% -8%, color-mix(in srgb, var(--amber) 7%, transparent), transparent 68%),
+    radial-gradient(820px 460px at 100% 0%, color-mix(in srgb, var(--blue) 5%, transparent), transparent 70%);
 }
 a { color: var(--blue-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--blue); text-decoration-color: var(--amber); }
@@ -273,7 +267,17 @@ html[data-theme="dark"] .theme-toggle .moon { display: none; }
 .sidebar-card p { margin: 0 0 11px; color: var(--muted); font-size: 12px; line-height: 1.55; }
 .sidebar-card .btn { width: 100%; justify-content: center; padding: 8px 10px; }
 
-main { min-width: 0; max-width: var(--content); width: 100%; justify-self: start; }
+main { position: relative; min-width: 0; max-width: var(--content); width: 100%; justify-self: start; }
+main::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 4px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--rule) 6%, var(--rule) 94%, transparent);
+  opacity: .75;
+}
 .breadcrumbs { display: flex; align-items: center; gap: 7px; min-height: 18px; margin: 0 0 20px; color: var(--muted); font: 500 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .breadcrumbs a { color: var(--muted); text-decoration: none; }
 .breadcrumbs a:hover { color: var(--ink); text-decoration: underline; }
@@ -596,6 +600,7 @@ body.nav-open { overflow: hidden; }
   .page-footer { flex-direction: column; }
   .quick-strip { align-items: flex-start; flex-direction: column; gap: 6px; }
   .quick-strip code { white-space: normal; }
+  main::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
