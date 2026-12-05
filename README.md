@@ -73,38 +73,6 @@ To use one skill without configuring the repository, read
 The agent clones the harness into a temporary directory, runs the skill and
 removes the clone. Nothing is installed permanently.
 
-## Repository layout
-
-```text
-setup/
-  PROMPT.md              Remote bootstrap prompt
-  SETUP.md               The interactive playbook
-  decisions.md           Locked decisions and house rules
-  questions.md           Question bank
-  verify.md              Definition of done
-  harness.schema.json    Shape of .harness.json
-  answers.example.json   Complete answers example
-guidelines/              Composable AGENTS.md sections
-templates/               Deterministic assets copied into projects
-  AGENTS.md
-  docs/RELEASE_TEMPLATE.*.md
-  scripts/               release-notes, next-version, bump-version
-  .github/               CI, build, release, deploy, PR template
-skills/                  Universal, agent-agnostic skill library
-  project-setup/         Harness only
-  commit-and-push/
-  release-summary/
-  release-cut/
-  add-skill/
-scripts/
-  render.mjs             Renders templates into a target
-  verify-setup.mjs       Verifies a generated repository
-tests/
-  run.mjs                End-to-end tests
-  pilot.mjs              New/adopt/update pilots
-  fixtures/              Answers for the five project types
-```
-
 ## Project types
 
 | Type | Build artifact | Deploy question |

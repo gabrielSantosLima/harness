@@ -76,38 +76,6 @@ Para usar una skill sin configurar el repositorio, lee
 agente descarga el harness en un directorio temporal, ejecuta la skill y elimina
 el clone. Nada queda instalado permanentemente.
 
-## Estructura del repositorio
-
-```text
-setup/
-  PROMPT.md              Prompt de bootstrap remoto
-  SETUP.md               El flujo interactivo
-  decisions.md           Decisiones fijadas y reglas de la casa
-  questions.md           Banco de preguntas
-  verify.md              Definición de terminado
-  harness.schema.json    Formato de .harness.json
-  answers.example.json   Ejemplo completo de respuestas
-guidelines/              Secciones componibles del AGENTS.md
-templates/               Archivos determinísticos copiados a los proyectos
-  AGENTS.md
-  docs/RELEASE_TEMPLATE.*.md
-  scripts/               release-notes, next-version, bump-version
-  .github/               CI, build, release, deploy, plantilla de PR
-skills/                  Biblioteca universal de skills, agnóstica de agente
-  project-setup/         Solo en el harness
-  commit-and-push/
-  release-summary/
-  release-cut/
-  add-skill/
-scripts/
-  render.mjs             Renderiza los templates en un destino
-  verify-setup.mjs       Verifica un repositorio generado
-tests/
-  run.mjs                Pruebas end-to-end
-  pilot.mjs              Pilotos de creación, adopción y actualización
-  fixtures/              Respuestas para los cinco tipos de proyecto
-```
-
 ## Tipos de proyecto
 
 | Tipo | Artefacto de build | Pregunta de deploy |
