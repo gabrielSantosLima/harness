@@ -160,6 +160,8 @@
           "github-pages",
           "readme",
           "logo",
+          "design-system",
+          "mock",
           "add-skill"
         ]
       },

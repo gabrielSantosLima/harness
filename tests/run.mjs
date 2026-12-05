@@ -196,6 +196,19 @@ test("skills: release replaces release-cut", () => {
   assert(!schema.includes("release-cut"), "release-cut is still in the schema");
 });
 
+test("skills: design-system and mock are registered", () => {
+  const catalog = readFileSync(join(ROOT, "skills", "README.md"), "utf8");
+  const schema = readFileSync(join(ROOT, "setup", "harness.schema.json"), "utf8");
+  for (const id of ["design-system", "mock"]) {
+    const skillPath = join(ROOT, "skills", id, "SKILL.md");
+    assert(existsSync(skillPath), `${id} skill missing`);
+    const skill = readFileSync(skillPath, "utf8");
+    assert(skill.includes("Default: no"), `${id} must default to keeping files tracked`);
+    assert(catalog.includes(`| \`${id}\` |`), `${id} is not in the catalog`);
+    assert(schema.includes(`"${id}"`), `${id} is not in the schema`);
+  }
+});
+
 // --- merge -----------------------------------------------------------------
 
 test("adopt: merge preserves existing sections", () => {
@@ -358,6 +371,22 @@ test("dry run: writes nothing", () => {
   render(fixture("library"), target, ["--dry-run"]);
   expectFile(target, "AGENTS.md", false);
   expectFile(target, ".harness.json", false);
+});
+
+test("skills: design-system and mock render in copy mode", () => {
+  const target = fresh("skills-design");
+  const answers = JSON.parse(readFileSync(fixture("library"), "utf8"));
+  answers.skills = ["design-system", "mock"];
+  const answersPath = join(target, "answers.json");
+  writeFileSync(answersPath, JSON.stringify(answers));
+  render(answersPath, target, ["--skills-mode", "copy"]);
+  expectFile(target, ".agents/skills/design-system/SKILL.md");
+  expectFile(target, ".agents/skills/mock/SKILL.md");
+  const agents = read(target, "AGENTS.md");
+  assert(agents.includes("`design-system`"), "design-system not documented");
+  assert(agents.includes("`mock`"), "mock not documented");
+  const result = verify(target);
+  assert(result.status === 0, result.stdout || result.stderr);
 });
 
 test("skills copy: renders and verifies without a submodule", () => {

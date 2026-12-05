@@ -34,7 +34,7 @@ Rules for the interview:
 
 | # | Question | Default |
 | --- | --- | --- |
-| 9 | Skills to expose | All default skills; `github-pages`, `readme` and `logo` are optional |
+| 9 | Skills to expose | All default skills; `github-pages`, `readme`, `logo`, `design-system` and `mock` are optional |
 | 10 | Skills delivery: git submodule at `.agents/` / copy the selected skills into `.agents/` / none | Submodule |
 | 11 | Harness source URL and pinned commit (only for submodule delivery) | `git@github.com:gabrielSantosLima/harness.git` |
 | 12 | README: leave untouched / add standard sections / create if missing | Ask |

@@ -112,6 +112,8 @@ Before a task that matches a skill, read its `SKILL.md` and follow it:
 - `github-pages` - publish a static site or generated documentation to GitHub Pages.
 - `readme` - create, standardize or translate a README.
 - `logo` - design a logo system with a five-version HTML preview outside the project.
+- `design-system` - create a design system with three preview directions and docs/design/DESIGN_SYSTEM.md.
+- `mock` - build a standalone HTML/CSS/JS application mock in docs/mock.
 - `add-skill` - propose a new reusable skill and apply it in the harness repository.
 
 Never include credentials, absolute paths or project-specific details in a skill.

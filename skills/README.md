@@ -15,6 +15,8 @@ repository, the source of truth is `skills/`.
 | `github-pages` | Publish a static site or generated docs to GitHub Pages. | Optional |
 | `readme` | Create, standardize or translate a README. | Optional |
 | `logo` | Design a logo system, starting with a five-version HTML preview outside the project. | Optional |
+| `design-system` | Create a design system with three preview directions and `docs/design/DESIGN_SYSTEM.md`. | Optional |
+| `mock` | Build a standalone HTML/CSS/JS application mock in `docs/mock`. | Optional |
 | `add-skill` | Create a new skill or a proposal for one. | Yes |
 | `project-setup` | Configure a repository from the harness. | Harness only |
 

@@ -19,6 +19,8 @@ in the harness repository and are exposed to projects through `.agents/`.
 | `github-pages` | Publish a static site or docs to Pages | Optional |
 | `readme` | Create, standardize or translate a README | Optional |
 | `logo` | Design a logo, starting with a five-version preview outside the project | Optional |
+| `design-system` | Create a design system with three preview directions and `docs/design/DESIGN_SYSTEM.md` | Optional |
+| `mock` | Build a standalone HTML/CSS/JS application mock in `docs/mock` | Optional |
 | `add-skill` | Create a new skill or proposal | Yes |
 
 ## How projects consume skills
@@ -197,6 +199,40 @@ project, and subagents review the rendered logos before the user sees them, so
 image analysis never consumes the main session's budget. It waits for approval
 before writing any final SVG. After approval it builds the mark, dark, monochrome,
 favicon and optional wordmark variants and validates them at 16–200 px.
+
+### design-system
+
+**Run remotely**
+
+```text
+Use the harness at https://github.com/gabrielSantosLima/harness to run the skill
+"design-system" in this repository, without configuring the project.
+
+Task: create a design system with three preview directions, then write the chosen
+system to docs/design/DESIGN_SYSTEM.md.
+```
+
+Asks first whether `docs/design/` should be ignored by git (default: no). It reads
+the project, builds an HTML/CSS/JS preview with at least three genuinely different
+component directions, and waits for a choice. The final direction becomes
+`docs/design/DESIGN_SYSTEM.md` with tokens, components, states, accessibility and
+usage rules, plus the living preview.
+
+### mock
+
+**Run remotely**
+
+```text
+Use the harness at https://github.com/gabrielSantosLima/harness to run the skill
+"mock" in this repository, without configuring the project.
+
+Task: build a standalone HTML/CSS/JS mock of this flow in docs/mock.
+```
+
+Asks first whether `docs/mock/` should be ignored by git (default: no). It scopes
+the app, screens, states and interactions, then writes a self-contained mock with
+`index.html`, `styles.css`, `app.js` and a README. It uses the project design
+system when one exists, labels fake data, and keeps every control functional.
 
 ### add-skill
 

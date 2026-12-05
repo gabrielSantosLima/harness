@@ -58,6 +58,8 @@ Rules:
 | `github-pages` | Publish a static site or docs to GitHub Pages |
 | `readme` | Create, standardize or translate a README |
 | `logo` | Design a logo, starting with a five-version preview outside the project |
+| `design-system` | Create a design system with three preview directions |
+| `mock` | Build a standalone HTML/CSS/JS application mock |
 | `add-skill` | Create a skill or a proposal for one |
 
 `project-setup` is the exception: it configures the project by design, so use
