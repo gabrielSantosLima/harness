@@ -52,6 +52,7 @@
     "commit-and-push",
     "release-summary",
     "release",
+    "update-harness",
     "github-pages",
     "readme",
     "logo",

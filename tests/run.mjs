@@ -196,7 +196,7 @@ test("skills: release replaces release-cut", () => {
   assert(!schema.includes("release-cut"), "release-cut is still in the schema");
 });
 
-test("skills: design-system and mock are registered", () => {
+test("skills: design-system, mock and update-harness are registered", () => {
   const catalog = readFileSync(join(ROOT, "skills", "README.md"), "utf8");
   const schema = readFileSync(join(ROOT, "setup", "harness.schema.json"), "utf8");
   for (const id of ["design-system", "mock"]) {
@@ -207,6 +207,15 @@ test("skills: design-system and mock are registered", () => {
     assert(catalog.includes(`| \`${id}\` |`), `${id} is not in the catalog`);
     assert(schema.includes(`"${id}"`), `${id} is not in the schema`);
   }
+  assert(
+    existsSync(join(ROOT, "skills", "update-harness", "SKILL.md")),
+    "update-harness skill missing",
+  );
+  assert(
+    catalog.includes("| `update-harness` |"),
+    "update-harness is not in the catalog",
+  );
+  assert(schema.includes('"update-harness"'), "update-harness is not in the schema");
 });
 
 // --- merge -----------------------------------------------------------------

@@ -16,6 +16,7 @@ in the harness repository and are exposed to projects through `.agents/`.
 | `commit-and-push` | Commit and push safely | Yes |
 | `release-summary` | Write a user-facing release summary | Yes |
 | `release` | Release through the existing pipeline or propose the harness pipeline | Yes |
+| `update-harness` | Refresh, re-render and verify a configured project | Yes |
 | `github-pages` | Publish a static site or docs to Pages | Optional |
 | `readme` | Create, standardize or translate a README | Optional |
 | `logo` | Design a logo, starting with a five-version preview outside the project | Optional |
@@ -147,6 +148,22 @@ works, asks only for its real inputs and helps trigger it. If none exists, it
 proposes the harness pipeline: a manual release workflow, version tooling,
 Conventional Commit notes and optional CI gates and artifacts. It never replaces
 an existing pipeline without approval, rewrites a tag or invents a release.
+
+### update-harness
+
+**Run remotely**
+
+```text
+Use the harness at https://github.com/gabrielSantosLima/harness to run the skill
+"update-harness" in this repository, without configuring the project.
+
+Task: update the harness in this project, re-render, verify and report the diff.
+```
+
+Reads `.harness.json` and the skill delivery mode, refreshes the submodule or the
+copied skills, runs the renderer with `--merge` and previews the actions first. It
+verifies the result and reports the new commit, refreshed skills, skipped files
+and any drift. It never commits, pushes or edits application code.
 
 ### github-pages
 
