@@ -19,6 +19,7 @@ const SKILL_DESCRIPTIONS = {
   "logo": "design a logo system with a five-version HTML preview outside the project.",
   "design-system": "create a design system with three preview directions and docs/design/DESIGN_SYSTEM.md.",
   "mock": "build a standalone HTML/CSS/JS application mock in docs/mock.",
+  "free-disk-space": "scan disk usage with diskpeek and reclaim space on Windows.",
   "add-skill": "propose a new reusable skill and apply it in the harness repository.",
 };
 

@@ -22,6 +22,7 @@ in the harness repository and are exposed to projects through `.agents/`.
 | `logo` | Design a logo, starting with a five-version preview outside the project | Optional |
 | `design-system` | Create a design system with three preview directions and `docs/design/DESIGN_SYSTEM.md` | Optional |
 | `mock` | Build a standalone HTML/CSS/JS application mock in `docs/mock` | Optional |
+| `free-disk-space` | Scan disk usage with diskpeek and reclaim space on Windows | Optional |
 | `add-skill` | Create a new skill or proposal | Yes |
 
 ## How projects consume skills
@@ -250,6 +251,22 @@ Asks first whether `docs/mock/` should be ignored by git (default: no). It scope
 the app, screens, states and interactions, then writes a self-contained mock with
 `index.html`, `styles.css`, `app.js` and a README. It uses the project design
 system when one exists, labels fake data, and keeps every control functional.
+
+### free-disk-space
+
+**Run remotely**
+
+```text
+Use the harness at https://github.com/gabrielSantosLima/harness to run the skill
+"free-disk-space" in this repository, without configuring the project.
+
+Task: scan this machine with diskpeek and propose a safe cleanup plan.
+```
+
+Installs or updates the diskpeek CLI from the latest GitHub release on Windows,
+scans the chosen drive or profile, classifies findings as safe, caution or never,
+and asks for approval before deleting anything. It prefers official
+package-manager commands and reports free space before and after.
 
 ### add-skill
 

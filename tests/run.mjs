@@ -196,10 +196,10 @@ test("skills: release replaces release-cut", () => {
   assert(!schema.includes("release-cut"), "release-cut is still in the schema");
 });
 
-test("skills: design-system, mock and update-harness are registered", () => {
+test("skills: optional skills and update-harness are registered", () => {
   const catalog = readFileSync(join(ROOT, "skills", "README.md"), "utf8");
   const schema = readFileSync(join(ROOT, "setup", "harness.schema.json"), "utf8");
-  for (const id of ["design-system", "mock"]) {
+  for (const id of ["design-system", "mock", "free-disk-space"]) {
     const skillPath = join(ROOT, "skills", id, "SKILL.md");
     assert(existsSync(skillPath), `${id} skill missing`);
     const skill = readFileSync(skillPath, "utf8");
@@ -382,18 +382,22 @@ test("dry run: writes nothing", () => {
   expectFile(target, ".harness.json", false);
 });
 
-test("skills: design-system and mock render in copy mode", () => {
+test("skills: optional skills render in copy mode", () => {
   const target = fresh("skills-design");
   const answers = JSON.parse(readFileSync(fixture("library"), "utf8"));
-  answers.skills = ["design-system", "mock"];
+  answers.skills = ["design-system", "mock", "free-disk-space"];
   const answersPath = join(target, "answers.json");
   writeFileSync(answersPath, JSON.stringify(answers));
   render(answersPath, target, ["--skills-mode", "copy"]);
   expectFile(target, ".agents/skills/design-system/SKILL.md");
   expectFile(target, ".agents/skills/mock/SKILL.md");
+  expectFile(target, ".agents/skills/free-disk-space/SKILL.md");
+  expectFile(target, ".agents/skills/free-disk-space/scripts/diskpeek.ps1");
+  expectFile(target, ".agents/skills/free-disk-space/references/cleanup-catalog.md");
   const agents = read(target, "AGENTS.md");
   assert(agents.includes("`design-system`"), "design-system not documented");
   assert(agents.includes("`mock`"), "mock not documented");
+  assert(agents.includes("`free-disk-space`"), "free-disk-space not documented");
   const result = verify(target);
   assert(result.status === 0, result.stdout || result.stderr);
 });

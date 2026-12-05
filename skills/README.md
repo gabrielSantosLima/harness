@@ -18,6 +18,7 @@ repository, the source of truth is `skills/`.
 | `logo` | Design a logo system, starting with a five-version HTML preview outside the project. | Optional |
 | `design-system` | Create a design system with three preview directions and `docs/design/DESIGN_SYSTEM.md`. | Optional |
 | `mock` | Build a standalone HTML/CSS/JS application mock in `docs/mock`. | Optional |
+| `free-disk-space` | Scan disk usage with diskpeek and reclaim space on Windows. | Optional |
 | `add-skill` | Create a new skill or a proposal for one. | Yes |
 | `project-setup` | Configure a repository from the harness. | Harness only |
 
