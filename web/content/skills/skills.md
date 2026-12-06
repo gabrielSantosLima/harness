@@ -22,7 +22,7 @@ in the harness repository and are exposed to projects through `.agents/`.
 | `logo` | Design a logo, starting with a five-version preview outside the project | Optional |
 | `design-system` | Create a design system with three preview directions and `docs/design/DESIGN_SYSTEM.md` | Optional |
 | `mock` | Build a standalone HTML/CSS/JS application mock in `docs/mock` | Optional |
-| `free-disk-space` | Scan disk usage with diskpeek and reclaim space on Windows | Optional |
+| `free-disk-space` | Scan disk usage with diskpeek, reclaim space and compact WSL disks on Windows | Optional |
 | `add-skill` | Create a new skill or proposal | Yes |
 
 ## How projects consume skills
@@ -266,7 +266,8 @@ Task: scan this machine with diskpeek and propose a safe cleanup plan.
 Installs or updates the diskpeek CLI from the latest GitHub release on Windows,
 scans the chosen drive or profile, classifies findings as safe, caution or never,
 and asks for approval before deleting anything. It prefers official
-package-manager commands and reports free space before and after.
+package-manager commands, reports free space before and after, and can trim and
+compact a WSL virtual disk with fstrim and diskpart.
 
 ### add-skill
 

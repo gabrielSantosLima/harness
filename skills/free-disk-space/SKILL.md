@@ -1,6 +1,6 @@
 ---
 name: Free disk space
-description: Scan disk usage with diskpeek and reclaim space on Windows. Use when the user asks to free disk space, clean caches, find large files, remove build or package caches, or diagnose a full drive.
+description: Scan disk usage with diskpeek and reclaim space on Windows, including WSL virtual disks. Use when the user asks to free disk space, clean caches, compact WSL, find large files, remove build or package caches, or diagnose a full drive.
 ---
 
 # Free disk space
@@ -83,6 +83,33 @@ Never delete the Never group. Never run `git clean`, `git reset` or a formatter.
 
 Re-run the scan and compare free space before and after. Report deleted paths,
 skipped or locked paths and the final free space.
+
+## 7. Compact the WSL disk (optional)
+
+Compaction only returns unallocated blocks to Windows. Clean inside the distro
+first, then:
+
+1. Stop Docker Desktop if it uses WSL, then run `wsl --shutdown`.
+2. Trim free blocks as root:
+   `wsl -d <distro> -u root -- bash -lc 'fstrim -av'`.
+3. Find the distro VHDX, usually
+   `%LOCALAPPDATA%\Packages\<distro>\LocalState\ext4.vhdx`.
+4. Run `diskpart` **as administrator** and accept the UAC prompt:
+
+   ```text
+   select vdisk file="<path>\ext4.vhdx"
+   attach vdisk readonly
+   compact vdisk
+   detach vdisk
+   exit
+   ```
+
+5. Verify the VHDX size and free space, then start WSL and Docker again.
+
+`Optimize-VHD` needs Hyper-V and admin. When it is unavailable, `diskpart` is the
+supported fallback. Never force `--set-sparse --allow-unsafe`; it is disabled for
+a corruption risk. Do not compact a VHDX that is in use, and ask before touching
+Docker's data disk.
 
 ## Boundaries
 

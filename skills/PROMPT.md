@@ -61,7 +61,7 @@ Rules:
 | `logo` | Design a logo, starting with a five-version preview outside the project |
 | `design-system` | Create a design system with three preview directions |
 | `mock` | Build a standalone HTML/CSS/JS application mock |
-| `free-disk-space` | Scan disk usage with diskpeek and reclaim space on Windows |
+| `free-disk-space` | Scan disk usage with diskpeek, reclaim space and compact WSL disks on Windows |
 | `add-skill` | Create a skill or a proposal for one |
 
 `project-setup` is the exception: it configures the project by design, so use

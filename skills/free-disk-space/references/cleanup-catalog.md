@@ -44,3 +44,26 @@ approves, and prefer the official command for each tool.
 - Locked files: stop the owning app, or skip the file and report it.
 - Record free space with `Get-PSDrive C` before and after.
 - Use `Remove-Item -LiteralPath` so brackets and spaces are safe.
+
+## WSL compaction
+
+Compaction only reclaims unallocated blocks. Clean inside WSL first, then trim
+and compact the VHDX.
+
+```powershell
+wsl --shutdown
+wsl -d <distro> -u root -- bash -lc 'fstrim -av'
+# Then in an elevated terminal:
+diskpart
+select vdisk file="<path>\ext4.vhdx"
+attach vdisk readonly
+compact vdisk
+detach vdisk
+exit
+```
+
+- `Optimize-VHD` requires Hyper-V and admin; `diskpart` works on Windows Home.
+- Stop Docker Desktop before `wsl --shutdown`; start it again after.
+- Never use `--set-sparse --allow-unsafe`.
+- Never compact a VHDX that is in use.
+- Verify with `Get-PSDrive C` and the VHDX file size.
